@@ -3048,7 +3048,7 @@ function loop(now) {
   if (net) moveRemotes(dt);
   if (running) { time += dt; update(dt); updateCare(dt); updateBomb(dt); updateEffects(dt); zombieStep(dt); updateSmokes(dt); updateNade(dt); drawRadar(); updateKillFx(dt); bossBar(); ultUpdate(dt); }
   if (coop() && net.timer) { if (running) net.go = true; else if (net.go && net.host) { time += dt; zombieStep(dt); } }
-  else if (ult) $('ultBtn').style.display = 'none';
+  else if (ult && !running) $('ultBtn').style.display = 'none';
   skyUniforms.time.value += dt; sky.position.copy(camera.position);
   updatePreview(); animateSkin(now / 1000);
   if (screenId === 'menu') drawLobby(now / 1000);
